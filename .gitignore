@@ -10,3 +10,8 @@ __pycache__/
 mpi_test.c
 mpi_test
 *.tmp
+# Original assignment document
+PDC_Assignment 5.docx
+
+# Windows download metadata
+*:Zone.Identifier
