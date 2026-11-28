@@ -9,8 +9,10 @@ addition of partial sums.
 import csv
 import multiprocessing as mp
 import time
+from contextlib import redirect_stdout
 from pathlib import Path
 from statistics import median
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
@@ -18,7 +20,7 @@ import numpy as np
 SIZES = (1_000_000, 10_000_000, 100_000_000)
 WORKER_COUNTS = (1, 2, 4, 8)
 REPEATS = 5
-RESULT_PATH = Path(__file__).resolve().parent.parent / "results" / "raw_timings.csv"
+ROOT = Path(__file__).resolve().parent.parent
 _worker_values = None
 
 
@@ -86,7 +88,7 @@ def measure(workload, n, workers, sum_function, *args):
     return measurements
 
 
-def main():
+def benchmark(result_path):
     # Fork shares the input pages with workers as long as nobody writes to them.
     context = mp.get_context("fork")
     check_small_input(context)
@@ -108,12 +110,38 @@ def main():
         # Release pool references and the array before allocating the next size.
         del pool, values
 
-    RESULT_PATH.parent.mkdir(exist_ok=True)
-    with RESULT_PATH.open("w", newline="", encoding="utf-8") as output:
+    with result_path.open("w", newline="", encoding="utf-8") as output:
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow(("workload", "n", "p", "run", "time_sec"))
         writer.writerows(measurements)
-    print(f"Saved {len(measurements)} verified timings to {RESULT_PATH}")
+    print(f"Collected {len(measurements)} verified timings.")
+
+
+def main():
+    import metrics
+
+    # Keep existing outputs available until all three stages succeed.
+    with TemporaryDirectory(dir=ROOT) as directory:
+        staging = Path(directory)
+        results = staging / "results"
+        results.mkdir()
+        benchmark(results / "raw_timings.csv")
+
+        report = results / "metrics_terminal.txt"
+        with report.open("w", encoding="utf-8") as output, redirect_stdout(output):
+            metrics.main(results)
+        print(report.read_text(encoding="utf-8"), end="", flush=True)
+
+        # Load Matplotlib after the last worker pool has closed.
+        import plot
+
+        plot.main(staging)
+        for name in ("results", "figures"):
+            destination = ROOT / name
+            destination.mkdir(exist_ok=True)
+            for artifact in (staging / name).iterdir():
+                artifact.replace(destination / artifact.name)
+    print("Pipeline complete. Outputs are in results/ and figures/.")
 
 
 if __name__ == "__main__":

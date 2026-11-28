@@ -56,9 +56,9 @@ def draw_plot(ax, metrics, title, ylabel, column):
     ax.legend(loc=legend_location, fontsize=9, framealpha=1)
 
 
-def main():
-    metrics = read_metrics(ROOT / "results" / "metrics.csv")
-    figures_dir = ROOT / "figures"
+def main(root=ROOT):
+    metrics = read_metrics(root / "results" / "metrics.csv")
+    figures_dir = root / "figures"
     figures_dir.mkdir(exist_ok=True)
 
     dashboard, axes = plt.subplots(2, 2, figsize=(12, 8), layout="constrained")

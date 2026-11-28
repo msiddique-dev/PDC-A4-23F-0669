@@ -94,8 +94,8 @@ def print_efficiency_estimates(rows):
                   f"n={lo:,} (E={e_lo:.3f}) and n={hi:,} (E={e_hi:.3f}).")
 
 
-def main():
-    medians = read_medians(RESULTS / "raw_timings.csv")
+def main(results_dir=RESULTS):
+    medians = read_medians(results_dir / "raw_timings.csv")
     rows = []
     for n in SIZES:
         ts = medians["sum_serial", n, 1]
@@ -103,7 +103,7 @@ def main():
             tp = medians["sum_parallel", n, p]
             rows.append(("sum_parallel", n, p, ts, tp, *calculate_metrics(ts, tp, p)))
 
-    with (RESULTS / "metrics.csv").open("w", newline="", encoding="utf-8") as output:
+    with (results_dir / "metrics.csv").open("w", newline="", encoding="utf-8") as output:
         writer = csv.writer(output, lineterminator="\n")
         writer.writerow(METRIC_COLUMNS)
         writer.writerows(rows)
