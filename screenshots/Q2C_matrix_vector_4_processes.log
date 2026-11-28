@@ -1,0 +1,4 @@
+$ timeout 20s mpirun -np 4 ./build/matrix_vector
+Processes: 4
+Result vector y: [168, 204, 240, 276, 312, 348, 384, 420]
+Serial verification: PASS
