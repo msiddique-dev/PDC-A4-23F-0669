@@ -1,0 +1,6 @@
+$ timeout 20s mpirun -np 2 ./build/array_sum
+Processes: 2
+Calculated sum: 500000500000
+Expected sum: 500000500000
+Execution time: 0.262853890 seconds
+Verification: PASS
