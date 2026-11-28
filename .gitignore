@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+*.o
+*.out
+*.exe
+/build/
+
+# Temporary test files
+mpi_test.c
+mpi_test
+*.tmp
