@@ -1,0 +1,22 @@
+Workload               n  p      Ts (s)      Tp (s)   Speedup Efficiency    Cost (s) Overhead (s) Serial frac.
+sum_parallel   1,000,000  1 0.000991250 0.001917500  0.516949   0.516949 0.001917500  0.000926250          N/A
+sum_parallel   1,000,000  2 0.000991250 0.002002000  0.495130   0.247565 0.004004000  0.003012750     3.039344
+sum_parallel   1,000,000  4 0.000991250 0.001676133  0.591391   0.147848 0.006704532  0.005713282     1.921238
+sum_parallel   1,000,000  8 0.000991250 0.001614492  0.613970   0.076746 0.012915936  0.011924686     1.718564
+sum_parallel  10,000,000  1 0.007186617 0.009030559  0.795811   0.795811 0.009030559  0.001843942          N/A
+sum_parallel  10,000,000  2 0.007186617 0.005810458  1.236842   0.618421 0.011620916  0.004434299     0.617022
+sum_parallel  10,000,000  4 0.007186617 0.004775658  1.504843   0.376211 0.019102632  0.011916015     0.552695
+sum_parallel  10,000,000  8 0.007186617 0.004596259  1.563580   0.195447 0.036770072  0.029583455     0.588066
+sum_parallel 100,000,000  1 0.064769568 0.065205672  0.993312   0.993312 0.065205672  0.000436104          N/A
+sum_parallel 100,000,000  2 0.064769568 0.039695026  1.631680   0.815840 0.079390052  0.014620484     0.225731
+sum_parallel 100,000,000  4 0.064769568 0.033282589  1.946050   0.486512 0.133130356  0.068360788     0.351815
+sum_parallel 100,000,000  8 0.064769568 0.027959859  2.316520   0.289565 0.223678872  0.158909304     0.350494
+
+Bonus: input size for efficiency >= 0.6 as p doubles
+Method: interpolate efficiency linearly against log10(n) only across a measured crossing.
+With three measured sizes, crossings are approximate. No extrapolation beyond measured sizes.
+p=2: estimated n≈8.9e+06, bracketed by measured n=1,000,000 (E=0.248) and n=10,000,000 (E=0.618).
+p=4: no measured size met the target. Best measured E=0.487 at n=100,000,000. No reliable estimate.
+p=8: no measured size met the target. Best measured E=0.290 at n=100,000,000. No reliable estimate.
+
+Saved 12 configurations to results/metrics.csv.
