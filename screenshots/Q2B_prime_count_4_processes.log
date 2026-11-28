@@ -1,0 +1,6 @@
+$ timeout 20s mpirun -np 4 ./build/prime_count 2 100000
+Process 0: 2762 primes
+Process 1: 2371 primes
+Process 2: 2260 primes
+Process 3: 2199 primes
+Total primes between 2 and 100000: 9592
